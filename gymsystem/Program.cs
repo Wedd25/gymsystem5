@@ -1,17 +1,27 @@
-using gymsystem.Repoistiores;
-using Microsoft.EntityFrameworkCore;
 using gymsystem;
+using gymsystem.Contexts;
+using gymsystem.Repoistiores;
+using gymsystem.Services.Classes;
+using gymsystem.Services.Interfaces;
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
-public class program
+public class Program
 {
     public static void Main(string[] args)
     {
         var builder = WebApplication.CreateBuilder(args);
 
         // Add services to the container.
-        builder.Services.AddControllersWithViews();
+        builder.Services.AddControllersWithViews(o =>
+        {
+            // global Option
+            o.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+        });
+
         builder.Services.AddScoped<IPlanRepoistiores, PlanRepositories>();
         builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
+        builder.Services.AddScoped<IPlanService, PlanService>();
 
         builder.Services.AddDbContext<GymDbContext>(options =>
         {
@@ -41,9 +51,3 @@ public class program
         app.Run();
     }
 }
-//var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
-//builder.Services.AddDbContext<GymDbContext>(options =>
-//    options.UseSqlServer(connectionString));
-
-
-// Configure the HTTP request pipeline.

@@ -1,16 +1,44 @@
-﻿using gymsystem.Entities;
+﻿using gymsystem.Contexts;
+using gymsystem.Entities;
 using gymsystem.Repoistiores;
+using Microsoft.EntityFrameworkCore;
 
-namespace gymsystem.Controllers
+namespace gymsystem.Repositories
 {
-    internal class planRepoistiores : IPlanRepoistiores
+    public class PlanRepository : IPlanRepoistiores
     {
-        public Task<IEnumerable<Plan>> GetAllPlansAsync(CancellationToken ct = default)
+        private readonly GymDbContext _dbContext;
+
+        public PlanRepository(GymDbContext dbContext) => _dbContext = dbContext;
+
+        public async Task<IEnumerable<Plan>> GetAllPlansAsync(CancellationToken ct = default)
         {
-            throw new NotImplementedException();
+            return await _dbContext.Plan
+                .AsNoTracking()
+                .ToListAsync(cancellationToken: ct);
         }
 
-        public Task<Plan> GetPlanByIdAsync(int id, CancellationToken ct = default)
+        public async Task<Plan?> GetPlanByIdAsync(int id, CancellationToken ct = default)
+        {
+            return await _dbContext.Plan.FindAsync([id], ct);
+        }
+
+        public async Task<int> UpdateAsync(Plan plan, CancellationToken ct = default)
+        {
+            _dbContext.Plan.Update(plan);
+
+            try
+            {
+                return await _dbContext.SaveChangesAsync(ct);
+            }
+            catch (DbUpdateException ex)
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
+        }
+
+        public Task<int> UpdateAsync(CancellationToken ct)
         {
             throw new NotImplementedException();
         }

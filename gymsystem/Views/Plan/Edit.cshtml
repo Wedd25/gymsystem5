@@ -1,21 +1,12 @@
 ﻿@using gymsystem.Entities
-@model Plan
+@using gymsystem.VuiewModels.PlanViewModels
+@model  UpdatePlanViewModel
 
 @* <h1>@ViewData["Message"]</h1> *@
 @* <h1>@ViewBag.Message</h1>  *@
-
-
 @{
     ViewData["Title"] = "Edit Plan";
 }
-
-
-
-
-
-
-
-
 
 <div class="page-head">
     <div>
@@ -25,6 +16,9 @@
 </div>
 
 <form asp-controller="Plan" asp-action="Edit" method="post" class="card-r form-card">
+    <div asp-validation-summary="ModelOnly" class="from-alert">
+
+    </div>
 
     <div class="form-section">
         <div class="form-grid">
@@ -65,3 +59,10 @@
         <button type="submit" class="btn-r btn-primary-r"><i class="bi bi-check2"></i> Save plan</button>
     </div>
 </form>
+
+@section ValidationScripts{
+@* <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+<script src="~/lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js"></script> *@
+
+    <partial name="_ValidationScriptsPartial"></partial>
+}

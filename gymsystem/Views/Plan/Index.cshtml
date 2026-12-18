@@ -1,5 +1,6 @@
 ﻿@using gymsystem.Entities
-@model IEnumerable<Plan>
+@using gymsystem.VuiewModels.PlanViewModels
+@model IEnumerable<PlanViewModel>
 
 @{
     ViewData["Title"] = "Alll Plans";
@@ -93,7 +94,7 @@
                                         @if (plan.IsActive)
                                         {
                                         <a class="btn-r btn-outline-r btn-sm-r" asp-controller="plan" asp-action="Edit" asp-route-id= "@plan.Id" ><i class="bi bi-pencil"></i> Edit</a>
-                                        <form asp-controller="plan" asp-action="ToggleStatus" method="post" style="flex:1;display:flex" data-confirm="Deactivate Basic Monthly? It won't be available for new memberships.">
+                                        <form asp-controller="plan" asp-action="ToggleStatus" asp-route-id="@plan.Id" method="post" style="flex:1;display:flex" data-confirm="Deactivate Basic Monthly? It won't be available for new memberships.">
                                             <button type="submit" class="btn-r btn-soft-danger btn-sm-r" style="flex:1"><i class="bi bi-pause-circle"></i> Deactivate</button>
                                         </form>
 
@@ -101,7 +102,7 @@
 
                                         else
                                         {
-                                        <form asp-controller="plan" asp-action="ToggleStatus" method="post" style="flex:1;display:flex" data-confirm="Deactivate Basic Monthly? It won't be available for new memberships.">
+                                        <form asp-controller="plan" asp-action="ToggleStatus" asp-route-id="@plan.Id" method="post" style="flex:1;display:flex">
                                             <button type="submit" class="btn-r btn-soft-danger btn-sm-r" style="flex:1"><i class="bi bi-pause-circle"></i> Activate</button>
                                         </form>
                                         }

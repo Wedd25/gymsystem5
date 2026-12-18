@@ -13,5 +13,15 @@ namespace gymsystem.Repoistiores
         {
             throw new NotImplementedException();
         }
+
+        public Task<int> UpdateAsync(Plan plan, CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
+
+        public Task<int> UpdateAsync(CancellationToken ct)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

@@ -1,4 +1,5 @@
-﻿using gymsystem.Entities;
+﻿using gymsystem.Contexts;
+using gymsystem.Entities;
 using Microsoft.EntityFrameworkCore;
 
 namespace gymsystem.Repoistiores
@@ -6,28 +7,38 @@ namespace gymsystem.Repoistiores
     public class PlanRepositories : IPlanRepoistiores
     {
         private readonly GymDbContext _context;
-        public PlanRepositories(GymDbContext context)
-        {
-            _context = context;
-        }
+
+        public PlanRepositories(GymDbContext context) => _context = context;
+
         public async Task<IEnumerable<Plan>> GetAllPlansAsync(CancellationToken ct = default)
         {
-           return await _context.Plans.ToListAsync(ct);
-
-            //_context.Plans.Update();
-
-            //_context.MemberShips.Update();
-            //_context.members.Add();
-
-            //_context.SaveChangesAsync();
-
-
-
+            return await _context.Plan
+                .AsNoTracking()
+                .ToListAsync(ct);
         }
 
-        public async Task<Plan> GetPlanByIdAsync(int id, CancellationToken ct = default)
+        public async Task<Plan?> GetPlanByIdAsync(int id, CancellationToken ct = default)
         {
-         return await  _context.Plans.FindAsync([id], ct);
+            return await _context.Plan.FindAsync([id], ct);
+        }
+
+        public async Task<int> UpdateAsync( CancellationToken ct = default)
+        {
+
+            try
+            {
+                return await _context.SaveChangesAsync(ct);
+            }
+            catch (DbUpdateException ex)
+            {
+                Console.WriteLine(ex);
+                return 0;
+            }
+        }
+
+        public Task<int> UpdateAsync(Plan plan, CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
         }
     }
 }
