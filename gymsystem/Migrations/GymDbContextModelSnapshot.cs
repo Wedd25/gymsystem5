@@ -5,7 +5,6 @@ using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Infrastructure;
 using Microsoft.EntityFrameworkCore.Metadata;
 using Microsoft.EntityFrameworkCore.Storage.ValueConversion;
-using gymsystem.Contexts;
 
 #nullable disable
 
@@ -91,7 +90,7 @@ namespace gymsystem.Migrations
                         {
                             t.HasCheckConstraint("CheckEmail", "Email Like '_%@_%._%'");
 
-                            t.HasCheckConstraint("CheckPhone", "Len(Phone)=11 And Phone Like '010%' Or Phone Like '011%' Or Phone Like '012% Or Phone Like '015%'");
+                            t.HasCheckConstraint("Member_Phone", "LEN(Phone) = 11 AND (Phone LIKE '010%' OR Phone LIKE '011%' OR Phone LIKE '012%' OR Phone LIKE '015%')");
                         });
                 });
 
@@ -160,16 +159,17 @@ namespace gymsystem.Migrations
                         .HasColumnType("nvarchar(max)");
 
                     b.Property<decimal>("Price")
-                        .HasColumnType("decimal(18,2)");
+                        .HasPrecision(10, 2)
+                        .HasColumnType("decimal(10,2)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("datetime2");
 
                     b.HasKey("Id");
 
-                    b.ToTable("Plans", t =>
+                    b.ToTable("Plan", t =>
                         {
-                            t.HasCheckConstraint("PlanDurationDays", "PlanDurationDays between 1 and 365");
+                            t.HasCheckConstraint("DurationDays", "DurationDays BETWEEN 1 AND 365");
                         });
                 });
 
@@ -289,9 +289,6 @@ namespace gymsystem.Migrations
                         {
                             t.HasCheckConstraint("CheckEmail", "Email Like '_%@_%._%'")
                                 .HasName("CheckEmail1");
-
-                            t.HasCheckConstraint("CheckPhone", "Len(Phone)=11 And Phone Like '010%' Or Phone Like '011%' Or Phone Like '012% Or Phone Like '015%'")
-                                .HasName("CheckPhone1");
                         });
                 });
 

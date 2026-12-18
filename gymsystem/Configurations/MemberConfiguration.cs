@@ -12,6 +12,14 @@ namespace gymsystem.Configurations
             builder.Property(x => x.CreateedAt)
                .HasColumnName("JoinDate")
                .HasDefaultValueSql("GETDATE()");
+
+            builder.ToTable(t =>
+            {
+                t.HasCheckConstraint(
+                    "Member_Phone",
+                    "LEN(Phone) = 11 AND (Phone LIKE '010%' OR Phone LIKE '011%' OR Phone LIKE '012%' OR Phone LIKE '015%')"
+                );
+            });
         }
 
 

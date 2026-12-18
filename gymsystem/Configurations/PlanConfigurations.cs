@@ -9,13 +9,15 @@ namespace gymsystem.Configurations
         public void Configure(EntityTypeBuilder<Plan> builder)
         {
             builder.Property(x => x.CreateedAt)
-                           .HasDefaultValueSql("GETDATE()");
+                .HasDefaultValueSql("GETDATE()");
+
+            builder.Property(p => p.Price)
+                .HasPrecision(10, 2)
+                .HasColumnType("decimal(10,2)");
 
             builder.ToTable(t =>
             {
-
-                t.HasCheckConstraint("PlanDurationDays", "PlanDurationDays between 1 and 365");
-
+                t.HasCheckConstraint("DurationDays", "DurationDays BETWEEN 1 AND 365");
             });
         }
     }

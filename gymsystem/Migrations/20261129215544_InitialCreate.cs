@@ -33,11 +33,11 @@ namespace gymsystem.Migrations
                 {
                     table.PrimaryKey("PK_members", x => x.Id);
                     table.CheckConstraint("CheckEmail", "Email Like '_%@_%._%'");
-                    table.CheckConstraint("CheckPhone", "Len(Phone)=11 And Phone Like '010%' Or Phone Like '011%' Or Phone Like '012% Or Phone Like '015%'");
+                    table.CheckConstraint("Member_Phone", "LEN(Phone) = 11 AND (Phone LIKE '010%' OR Phone LIKE '011%' OR Phone LIKE '012%' OR Phone LIKE '015%')");
                 });
 
             migrationBuilder.CreateTable(
-                name: "Plans",
+                name: "Plan",
                 columns: table => new
                 {
                     Id = table.Column<int>(type: "int", nullable: false)
@@ -45,15 +45,15 @@ namespace gymsystem.Migrations
                     Name = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     Describtion = table.Column<string>(type: "nvarchar(max)", nullable: false),
                     DurationDays = table.Column<int>(type: "int", nullable: false),
-                    Price = table.Column<decimal>(type: "decimal(18,2)", nullable: false),
+                    Price = table.Column<decimal>(type: "decimal(10,2)", precision: 10, scale: 2, nullable: false),
                     IsActive = table.Column<bool>(type: "bit", nullable: false),
                     CreateedAt = table.Column<DateTime>(type: "datetime2", nullable: false, defaultValueSql: "GETDATE()"),
                     UpdatedAt = table.Column<DateTime>(type: "datetime2", nullable: true)
                 },
                 constraints: table =>
                 {
-                    table.PrimaryKey("PK_Plans", x => x.Id);
-                    table.CheckConstraint("PlanDurationDays", "PlanDurationDays between 1 and 365");
+                    table.PrimaryKey("PK_Plan", x => x.Id);
+                    table.CheckConstraint("DurationDays", "DurationDays BETWEEN 1 AND 365");
                 });
 
             migrationBuilder.CreateTable(
@@ -79,7 +79,6 @@ namespace gymsystem.Migrations
                 {
                     table.PrimaryKey("PK_Trainers", x => x.Id);
                     table.CheckConstraint("CheckEmail1", "Email Like '_%@_%._%'");
-                    table.CheckConstraint("CheckPhone1", "Len(Phone)=11 And Phone Like '010%' Or Phone Like '011%' Or Phone Like '012% Or Phone Like '015%'");
                 });
 
             migrationBuilder.CreateTable(
@@ -99,9 +98,9 @@ namespace gymsystem.Migrations
                 {
                     table.PrimaryKey("PK_MemberShips", x => x.Id);
                     table.ForeignKey(
-                        name: "FK_MemberShips_Plans_PlanId",
+                        name: "FK_MemberShips_Plan_PlanId",
                         column: x => x.PlanId,
-                        principalTable: "Plans",
+                        principalTable: "Plan",
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                     table.ForeignKey(
@@ -189,7 +188,7 @@ namespace gymsystem.Migrations
                 name: "Sessions");
 
             migrationBuilder.DropTable(
-                name: "Plans");
+                name: "Plan");
 
             migrationBuilder.DropTable(
                 name: "members");

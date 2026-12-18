@@ -1,16 +1,21 @@
-﻿using gymsystem.Entities;
-using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
 
 namespace gymsystem.Controllers
 {
-    public class HomeController1 : Controller
+    public class PlanController : Controller
     {
-        public IActionResult IndexTest()
+        private readonly GymDbContext _dbContext;
+
+        public PlanController(GymDbContext dbContext)
         {
-            List<Plan> plans = new List<Plan>(){
-                new Plan(){Id= 10, Name= "Test01"}
-            };
-            return View(plans);
+            _dbContext = dbContext;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var plan = await _dbContext.Plan.ToListAsync();
+            return View(plan);
         }
     }
 }
