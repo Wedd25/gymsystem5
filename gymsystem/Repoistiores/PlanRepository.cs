@@ -3,12 +3,17 @@ using Microsoft.EntityFrameworkCore;
 
 namespace gymsystem.Repoistiores
 {
-    public class PlanRepository : IPlanRepoistiores
+    public class PlanRepositories : IPlanRepoistiores
     {
-        private readonly GymDbContext _dbContex = new GymDbContext();
-        public async Task<IEnumerable<Plan>> GetAllPlansAsync(CancellationToken ct = default) 
-            => await _dbContex.Plans.AsNoTracking().ToListAsync();
+        private readonly GymDbContext _context;
+        public PlanRepositories(GymDbContext context)
+        {
+            _context = context;
+        }
+        public async Task<IEnumerable<Plan>> GetAllPlansAsync(CancellationToken ct = default)
+        {
+            return await _context.Plans.ToListAsync(ct);
 
-
+        }
     }
 }

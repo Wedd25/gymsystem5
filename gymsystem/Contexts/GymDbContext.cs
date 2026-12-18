@@ -14,13 +14,15 @@ public class GymDbContext : DbContext
 
     public DbSet<Plan> Plans { get; set; }
 
-    protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
-    {
-        if (!optionsBuilder.IsConfigured)
-        {
-            optionsBuilder.UseSqlServer("Server=.;Database=GymDb;Trusted_Connection=true;Trust Server Certificate=True");
-        }
-    }
+    //protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+    //{
+    //    if (!optionsBuilder.IsConfigured)
+    //    {
+    //        optionsBuilder.UseSqlServer("Server=.;Database=GymDb;Trusted_Connection=true;Trust Server Certificate=True");
+    //    }
+    //}
+
+ 
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
