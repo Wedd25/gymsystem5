@@ -1,4 +1,4 @@
-﻿using gymsystem.Repoistiores;
+﻿using gymsystem.Repoistiores.Interface;
 using gymsystem.Services.Interfaces;
 using gymsystem.VuiewModels.PlanViewModels;
 

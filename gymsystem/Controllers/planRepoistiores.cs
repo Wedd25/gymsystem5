@@ -1,6 +1,6 @@
 ﻿using gymsystem.Contexts;
 using gymsystem.Entities;
-using gymsystem.Repoistiores;
+using gymsystem.Repoistiores.Interface;
 using Microsoft.EntityFrameworkCore;
 
 namespace gymsystem.Repositories

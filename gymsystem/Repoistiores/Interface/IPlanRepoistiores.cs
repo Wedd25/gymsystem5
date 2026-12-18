@@ -1,6 +1,6 @@
 ﻿using gymsystem.Entities;
 
-namespace gymsystem.Repoistiores
+namespace gymsystem.Repoistiores.Interface
 {
     public interface IPlanRepoistiores
     {

@@ -1,4 +1,6 @@
-﻿namespace gymsystem.Entities
+﻿using gymsystem.Entities;
+
+namespace gymsystem.Entities
 {
     public class Member : GymUser
     {

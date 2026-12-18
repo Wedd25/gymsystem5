@@ -1,6 +1,7 @@
 using gymsystem;
 using gymsystem.Contexts;
-using gymsystem.Repoistiores;
+using gymsystem.Repoistiores.Classes;
+using gymsystem.Repoistiores.Interface;
 using gymsystem.Services.Classes;
 using gymsystem.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
@@ -22,6 +23,9 @@ public class Program
         builder.Services.AddScoped<IPlanRepoistiores, PlanRepositories>();
         builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
         builder.Services.AddScoped<IPlanService, PlanService>();
+        builder.Services.AddScoped<IMemberRepositry, MemberRepositry>();
+        builder.Services.AddScoped<IMemberService, MemberService>();
+
 
         builder.Services.AddDbContext<GymDbContext>(options =>
         {

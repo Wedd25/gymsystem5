@@ -1,9 +1,10 @@
 ﻿using gymsystem.Contexts;
 using gymsystem.Entities;
+using gymsystem.Repoistiores.Interface;
 using Microsoft.EntityFrameworkCore;
 using System.Linq.Expressions;
 
-namespace gymsystem.Repoistiores
+namespace gymsystem.Repoistiores.Classes
 {
     public class MembershipRepository : IMembershipRepository
     {

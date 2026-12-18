@@ -1,8 +1,9 @@
 ﻿using gymsystem.Contexts;
 using gymsystem.Entities;
+using gymsystem.Repoistiores.Interface;
 using Microsoft.EntityFrameworkCore;
 
-namespace gymsystem.Repoistiores
+namespace gymsystem.Repoistiores.Classes
 {
     public class PlanRepositories : IPlanRepoistiores
     {

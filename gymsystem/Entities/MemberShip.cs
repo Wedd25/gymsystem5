@@ -1,4 +1,7 @@
-﻿namespace gymsystem.Entities
+﻿using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations.Schema;
+
+namespace gymsystem.Entities
 {
     public class MemberShip : BaseEntity
     {
@@ -10,6 +13,9 @@
 
         public DateTime StartDate { get; set; }
         public DateTime EndDate { get; set; }
+        [NotMapped]
+        public String Status => StartDate > DateTime.UtcNow ? "Upcoming" : EndDate > DateTime.UtcNow ? "Active" : "Expired";
+             
 
     }
 }
