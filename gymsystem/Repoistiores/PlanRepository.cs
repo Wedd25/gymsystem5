@@ -12,8 +12,22 @@ namespace gymsystem.Repoistiores
         }
         public async Task<IEnumerable<Plan>> GetAllPlansAsync(CancellationToken ct = default)
         {
-            return await _context.Plans.ToListAsync(ct);
+           return await _context.Plans.ToListAsync(ct);
 
+            //_context.Plans.Update();
+
+            //_context.MemberShips.Update();
+            //_context.members.Add();
+
+            //_context.SaveChangesAsync();
+
+
+
+        }
+
+        public async Task<Plan> GetPlanByIdAsync(int id, CancellationToken ct = default)
+        {
+         return await  _context.Plans.FindAsync([id], ct);
         }
     }
 }
