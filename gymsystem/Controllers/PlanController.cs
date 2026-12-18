@@ -1,7 +1,9 @@
-﻿using gymsystem.Repoistiores;
+﻿using gymsystem.Entities;
+using gymsystem.Repoistiores;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Internal;
+using Microsoft.Identity.Client;
 
 namespace gymsystem.Controllers
 {
@@ -47,7 +49,7 @@ namespace gymsystem.Controllers
             }
 
             var hasActiveMembership = await _membershipRepository.AnyAsync(
-                m => m.PlanId == id && m.EndDate > DateTime.UtcNow , ct);
+                m => m.PlanId == id && m.EndDate > DateTime.UtcNow, ct);
             if (hasActiveMembership)
             {
                 TempData["ErrorMessage"] = "Plan Can Not Be Edited";
@@ -57,7 +59,7 @@ namespace gymsystem.Controllers
             }
 
             // ViewBag
-            ViewBag.Message = "Hello From View Bag";
+            //ViewBag.Message = "Hello From View Bag";
 
 
             //View Data
@@ -67,7 +69,25 @@ namespace gymsystem.Controllers
 
 
             return View(plan);
-        #endregion
+
         }
+
+        [HttpPost]
+        public IActionResult Edit([FromRoute] int id, Plan updatedPlan, CancellationToken ct)
+        {
+            // Validate Date [Model state ]
+            if(!ModelState.IsValid) return View(updatedPlan);
+
+            return View();
+
+        }
+
+
+        #endregion
+
+
+
+
+
     }
 }
