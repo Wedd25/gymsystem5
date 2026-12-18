@@ -1,5 +1,6 @@
 using gymsystem;
 using gymsystem.Contexts;
+using gymsystem.Profiles;
 using gymsystem.Repoistiores.Classes;
 using gymsystem.Repoistiores.Interface;
 using gymsystem.Services.Classes;
@@ -31,6 +32,10 @@ public class Program
         {
             options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
         });
+
+        builder.Services.AddAutoMapper(cfg =>
+        cfg.AddProfile(new MappingProfile())
+        );
 
         var app = builder.Build();
 
