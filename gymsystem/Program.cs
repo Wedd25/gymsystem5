@@ -34,9 +34,9 @@ public class Program
         });
 
         builder.Services.AddAutoMapper(cfg =>
-        cfg.AddProfile(new MappingProfile())
-        );
-
+        {
+            cfg.AddProfile<MappingProfile>();
+        });
         var app = builder.Build();
 
         if (!app.Environment.IsDevelopment())

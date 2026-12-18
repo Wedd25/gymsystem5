@@ -1,6 +1,7 @@
 ﻿using AutoMapper;
 using gymsystem.Entities;
 using gymsystem.ViewModels.MemberViewModels;
+using gymsystem.VuiewModels.PlanViewModels;
 
 namespace gymsystem.Profiles
 {
@@ -30,8 +31,41 @@ namespace gymsystem.Profiles
             .ForMember(dest=> dest.MembershipStatus , 
             opt => opt.MapFrom(src => src.MembersSubscriptions.Any()? src.MembersSubscriptions.First().Status: null))
             ;
+            CreateMap<Plan, PlanViewModel>();
+
+            CreateMap<Plan, UpdatePlanViewModel>();
+            CreateMap<UpdatePlanViewModel, Plan>()
+                .ForMember(dest => dest.Name, opt => opt.Ignore()) ;
+
+            CreateMap<CreateMemberViewModel, Member>()
+    .ForMember(dest => dest.DateOfBirth, opt => opt.MapFrom(src => DateOnly.FromDateTime(src.DateOfBirth)))
+    .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Address
+    {
+        BuildingNumber = src.BuildingNumber,
+        City = src.City,
+        Country = src.Street
+    }));
+
+
+            CreateMap<Member, UpdateMemberViewModel>()
+                .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Address.BuildingNumber))
+                .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address.City))
+                .ForMember(dest => dest.Country, opt => opt.MapFrom(src => src.Address.Country));
+
+
+            CreateMap<UpdateMemberViewModel, Member>()
+                //.ForMember(dest => dest.Address, opt => opt.MapFrom(src => src));
+                .AfterMap((src, dest) =>
+                {
+                    dest.Address.BuildingNumber = src.BuildingNumber;
+                    dest.Address.City = src.City;
+                    dest.Address.Country = src.Country;
+
+
+                });
 
         }
+
 
 
     }
