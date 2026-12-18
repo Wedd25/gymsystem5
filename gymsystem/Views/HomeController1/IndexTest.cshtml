@@ -1,0 +1,75 @@
+﻿@using gymsystem.Entities
+@addTagHelper *,Microsoft.AspNetCore.Mvc.TagHelpers
+@model IEnumerable<Plan>
+
+
+@DateTime.Now
+
+@{
+	// C# Code Block
+
+	string pageTitle = "Route Academy";
+	int PageNumber = 10;
+	List<int> numbers=[1,2,3,4,5];
+	int age = 20;
+}
+
+
+<html>
+	<head>
+		<title> @pageTitle </title>
+		
+	</head>
+<body>
+	<h1> Wecome To our page </h1>
+
+		<p> wrong way page :@PageNumber </p>
+		<p> Right way page :@(PageNumber+1) </p>
+
+ @if (age >= 18)
+	{
+	   <p> You are An Adult</p>
+	}
+
+ else
+    {
+	    <p> You are An Under 18</p>
+	}
+
+
+	<ul>
+		@foreach(int number in numbers)
+		 {
+			<li>Number : @numbers</li>
+		 }
+	</ul>
+
+
+	<ul>
+		@foreach (var plan in Model)
+			{
+			 <li>@plan.Name -- @plan.Price</li>
+			}
+	</ul>
+
+	
+	<a href="/Home/Index">Home</a>
+	<a asp-controller="Home" asp-action="Index">Home</a>
+
+	<a asp-controller ="Products" asp-action="Details" asp-route-id="5">Details of Product 5</a>
+
+	<environment include="Development">
+		<p>Run Code In Development </p>
+	</environment>
+
+	<environment exclude="Development">
+		<p>Run Code In Production </p>
+	</environment>
+
+
+
+	<!-- Html Comment -->
+	@*Razor Comment*@
+</body>
+
+</html>
