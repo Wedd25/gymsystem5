@@ -1,0 +1,46 @@
+﻿@using gymsystem.ViewModels.TrainerViewModels
+@model TrainerDetailsViewModel
+
+@{
+    ViewData["Title"] = "Delete Trainer";
+    var initials = GetInitials(Model.Name);
+}
+
+<div class="card-r confirm-card">
+    <div class="confirm-icon"><i class="bi bi-trash3"></i></div>
+    <h2>Delete this trainer?</h2>
+    <p>This can't be undone.</p>
+
+    <div class="confirm-summary">
+        <span class="avatar">@initials</span>
+        <div>
+            <div class="fw-800">@Model.Name</div>
+            <div class="muted" style="font-size:13.5px">@Model.Specialties · @Model.Email</div>
+        </div>
+    </div>
+
+    <div class="callout" style="text-align:left;margin-bottom:22px">
+        <i class="bi bi-info-circle"></i>
+        <div>Trainers who have <strong>any sessions</strong> on record (past or upcoming) can't be deleted, to keep the schedule history intact.</div>
+    </div>
+
+    <form asp-controller="Trainer" asp-action="Delete" asp-route-id="@Model.Id" method="post" class="confirm-actions">
+        @Html.AntiForgeryToken()
+        <a class="btn-r btn-outline-r" asp-controller="Trainer" asp-action="Index">Keep trainer</a>
+        <button type="submit" class="btn-r btn-danger-r"><i class="bi bi-trash3"></i> Delete</button>
+    </form>
+</div>
+
+@functions {
+    private static string GetInitials(string? fullName)
+    {
+        if (string.IsNullOrWhiteSpace(fullName))
+            return "TR";
+
+        var parts = fullName.Trim().Split(' ', StringSplitOptions.RemoveEmptyEntries);
+        if (parts.Length == 1)
+            return parts[0][0].ToString().ToUpperInvariant();
+
+        return $"{char.ToUpperInvariant(parts[0][0])}{char.ToUpperInvariant(parts[^1][0])}";
+    }
+}

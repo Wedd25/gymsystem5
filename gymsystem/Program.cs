@@ -3,6 +3,8 @@ using gymsystem.Contexts;
 using gymsystem.Profiles;
 using gymsystem.Repoistiores.Classes;
 using gymsystem.Repoistiores.Interface;
+using gymsystem.Repositories.Classes;
+using gymsystem.Repositories.Interfaces;
 using gymsystem.Services.Classes;
 using gymsystem.Services.Interfaces;
 using Microsoft.AspNetCore.Mvc;
@@ -26,7 +28,8 @@ public class Program
         builder.Services.AddScoped<IPlanService, PlanService>();
         builder.Services.AddScoped<IMemberRepositry, MemberRepositry>();
         builder.Services.AddScoped<IMemberService, MemberService>();
-
+        builder.Services.AddScoped<ITrainerRepository, TrainerRepository>();
+        builder.Services.AddScoped<ITrainerService, TrainerService>();
 
         builder.Services.AddDbContext<GymDbContext>(options =>
         {
