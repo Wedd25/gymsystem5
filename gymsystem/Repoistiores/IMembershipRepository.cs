@@ -1,10 +1,10 @@
-﻿using System.Linq.Expressions;
+﻿using gymsystem.Entities;
+using System.Linq.Expressions;
 
 namespace gymsystem.Repoistiores
 {
     public interface IMembershipRepository
     {
-        Task<bool> AnyAsync(Expression<Func<MembershipRepository , bool>> condition , CancellationToken ct );
-
+        Task<bool> AnyAsync(Expression<Func<MemberShip, bool>> condition, CancellationToken ct);
     }
 }

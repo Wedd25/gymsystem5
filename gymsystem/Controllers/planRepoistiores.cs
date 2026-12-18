@@ -9,5 +9,10 @@ namespace gymsystem.Controllers
         {
             throw new NotImplementedException();
         }
+
+        public Task<Plan> GetPlanByIdAsync(int id, CancellationToken ct = default)
+        {
+            throw new NotImplementedException();
+        }
     }
 }

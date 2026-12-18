@@ -27,26 +27,43 @@ namespace gymsystem.Controllers
         {
             if (id <= 0)
             {
+                TempData["ErrorMessage"] = "Plan Can Not Be Edited";
                 return RedirectToAction(nameof(Index));
             }
 
             var plan = await _planRepoistiores.GetPlanByIdAsync(id, ct);
             if (plan == null)
             {
+                TempData["ErrorMessage"] = "Plan Can Not Be Edited";
+
                 return RedirectToAction(nameof(Index));
             }
 
             if (!plan.IsActive)
             {
+                TempData["ErrorMessage"] = "Plan Can Not Be Edited";
+
                 return RedirectToAction(nameof(Index));
             }
 
             var hasActiveMembership = await _membershipRepository.AnyAsync(
                 m => m.PlanId == id && m.EndDate > DateTime.UtcNow , ct);
             if (hasActiveMembership)
-                 return RedirectToAction(nameof(Index));
-           
+            {
+                TempData["ErrorMessage"] = "Plan Can Not Be Edited";
 
+                return RedirectToAction(nameof(Index));
+
+            }
+
+            // ViewBag
+            ViewBag.Message = "Hello From View Bag";
+
+
+            //View Data
+            //ViewData["Message"] = "Hello";
+
+            //TempData
 
 
             return View(plan);

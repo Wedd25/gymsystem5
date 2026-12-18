@@ -11,6 +11,7 @@ public class program
         // Add services to the container.
         builder.Services.AddControllersWithViews();
         builder.Services.AddScoped<IPlanRepoistiores, PlanRepositories>();
+        builder.Services.AddScoped<IMembershipRepository, MembershipRepository>();
 
         builder.Services.AddDbContext<GymDbContext>(options =>
         {
@@ -40,7 +41,6 @@ public class program
         app.Run();
     }
 }
-
 //var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
 //builder.Services.AddDbContext<GymDbContext>(options =>
 //    options.UseSqlServer(connectionString));

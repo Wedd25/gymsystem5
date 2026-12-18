@@ -1,5 +1,44 @@
 ﻿@using gymsystem.Entities
 @model IEnumerable<Plan>
+
+@{
+    ViewData["Title"] = "Alll Plans";
+    bool HasErrorMessage = TempData["ErrorMessage"] is not null;
+}
+
+@* <div class="toasts" role="status" aria-live="poite">
+
+    // if SucessMessage is not null
+    <div class="toasts-r"><i class="bi bi-check-circle-fill"></i><span>Success Message</span></div>
+
+    // if ErrorMessage is not null
+    <div class="toast-r error"><i class="bi bi-exclamation-circle-fill"></i><span>Error Message</span></div>
+
+</div> *@
+
+
+@if(TempData["ErrorMessage"]is not null || TempData["SuccessMessage"]is not null)
+{
+    <div class="toasts" role="status" aria-live="poite">
+
+        @if (TempData["SuccessMessage"] is not null )
+        {
+           <div class="toasts-r"><i class="bi bi-check-circle-fill"></i><span>@TempData["Success Message"]</span></div>
+
+        }
+
+        @if (HasErrorMessage)
+        {
+           <div class="toast-r error"><i class="bi bi-exclamation-circle-fill"></i><span>@TempData["Error Message"]</span></div>
+
+        }
+
+
+</div>
+
+}
+
+
 @{
     Layout = "_Layout";
 }
@@ -48,7 +87,7 @@
                                 <!-- BACKEND: DurationDays -->
                                 <div class="plan-meta"><i class="bi bi-calendar-range"></i> @plan.DurationDays days</div>
                                 <!-- BACKEND: Description -->
-                                <p class="plan-desc">@plan.Describtion</p>
+                <p class="plan-desc">@plan.Description</p>
                                 <div class="card-foot">
 
                                         @if (plan.IsActive)

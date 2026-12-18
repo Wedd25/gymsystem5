@@ -15,6 +15,8 @@ namespace gymsystem.Configurations
                 .HasPrecision(10, 2)
                 .HasColumnType("decimal(10,2)");
 
+            builder.Property(p => p.Description)
+            .HasColumnName("Description");
             builder.ToTable(t =>
             {
                 t.HasCheckConstraint("DurationDays", "DurationDays BETWEEN 1 AND 365");
